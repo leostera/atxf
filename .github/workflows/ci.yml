@@ -22,6 +22,11 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
+      # Cargo runs through cargo gc, which keeps the cached build directory near a clean build's size.
+      - uses: leostera/cargo-gc@main
+        with:
+          cache-target: true
+          target-dir: packages/atxf-rs/target
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run check:rust

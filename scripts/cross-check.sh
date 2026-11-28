@@ -4,7 +4,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-cargo build --quiet --release --manifest-path packages/atxf-rs/Cargo.toml || exit 1
+cargo gc build --quiet --release --manifest-path packages/atxf-rs/Cargo.toml || exit 1
 ts=(bun packages/atxf-ts/src/cli.ts)
 rs=(packages/atxf-rs/target/release/atxf)
 agents=(pi claude-code codex opencode gemini-cli)

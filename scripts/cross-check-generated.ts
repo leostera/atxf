@@ -16,7 +16,7 @@ import { validateTranscript } from "../packages/atxf-ts/src/validate.ts";
 const runs = Number(process.argv[2] ?? 200);
 const root = join(import.meta.dir, "..");
 const rust = join(root, "packages/atxf-rs/target/release/atxf");
-const build = Bun.spawnSync(["cargo", "build", "--quiet", "--release", "--manifest-path", join(root, "packages/atxf-rs/Cargo.toml")], { stderr: "inherit" });
+const build = Bun.spawnSync(["cargo", "gc", "build", "--quiet", "--release", "--manifest-path", join(root, "packages/atxf-rs/Cargo.toml")], { stderr: "inherit" });
 if (build.exitCode !== 0) process.exit(1);
 
 const work = mkdtempSync(join(tmpdir(), "atxf-xcheck-"));
